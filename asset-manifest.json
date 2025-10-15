@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/ipwebcam/static/css/main.e6c13ad2.css",
+    "main.js": "/ipwebcam/static/js/main.816a2b2f.js",
+    "static/js/453.2d8b7348.chunk.js": "/ipwebcam/static/js/453.2d8b7348.chunk.js",
+    "index.html": "/ipwebcam/index.html",
+    "main.e6c13ad2.css.map": "/ipwebcam/static/css/main.e6c13ad2.css.map",
+    "main.816a2b2f.js.map": "/ipwebcam/static/js/main.816a2b2f.js.map",
+    "453.2d8b7348.chunk.js.map": "/ipwebcam/static/js/453.2d8b7348.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e6c13ad2.css",
+    "static/js/main.816a2b2f.js"
+  ]
+}

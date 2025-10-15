@@ -1,23 +1,50 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useRef, useEffect } from "react";
 
 function App() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "/jsmpeg.min.js";
+    script.onload = () => {
+      console.log("JSMpeg loaded!");
+      if (canvasRef.current) {
+        new window.JSMpeg.Player("ws://192.168.100.9:9999", {
+          canvas: canvasRef.current,
+          autoplay: true,
+          audio: false,
+        });
+
+      }
+    };
+    document.body.appendChild(script);
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        height: "100vh",
+        backgroundColor: "#121212",
+        color: "#00ff88",
+        fontFamily: "Consolas, monospace",
+      }}
+    >
+      <h1>ESP32 RTSP Camera Feed (720p)</h1>
+      <canvas
+        ref={canvasRef}
+        style={{
+          border: "2px solid #00ff88",
+          borderRadius: "10px",
+          width: "1280px",
+          height: "720px",
+          marginTop: "20px",
+        }}
+      />
+      <p>Streaming via RTSP → WebSocket → JSMpeg</p>
     </div>
   );
 }
